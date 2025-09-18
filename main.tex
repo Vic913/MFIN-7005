@@ -1,0 +1,193 @@
+\documentclass[12pt]{article}
+
+% ===== Packages =====
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}    % for nice tables
+\usepackage{geometry}    % page layout
+\geometry{margin=1in}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+
+\section*{Part III}
+
+\subsection*{1)}
+
+From Part I we have:
+\[
+A = 2000 \;\text{}, \quad L = 1700 \;\text{}, \quad \frac{L}{A} = \frac{1700}{2000} = 0.85.
+\]
+\[
+D_A = 4.18 \;\text{yrs}, \quad D_L = 2.83 \;\text{yrs}, \quad
+D_{\text{GAP}} = D_A - \frac{L}{A}D_L = 4.18 - 0.85 \times 2.83 = 1.77 \;\text{yrs}.
+\]
+
+If we invest $X$ from cash into a bond with Macaulay duration $D_b$, the new duration gap is:
+\[
+D_{\text{GAP}}' = D_{\text{GAP}} + \frac{X}{A}D_b.
+\]
+We require $D_{\text{GAP}}' \leq 3.5$. Therefore:
+\[
+X \leq A \cdot \frac{3.5 - D_{\text{GAP}}}{D_b}.
+\]
+
+\paragraph{Bond A (0.80\%, 29 yrs, 4.95\% YTM):}
+\[
+X_A \leq 2000 \cdot \frac{3.5 - 1.77}{23.10}
+= 2000 \cdot \frac{1.73}{23.10}
+= 149.78 \;\text{}.
+\]
+
+\paragraph{Bond B (3.90\%, 8 yrs, 4.10\% YTM):}
+\[
+X_B \leq 2000 \cdot \frac{3.5 - 1.77}{6.94}
+= 2000 \cdot \frac{1.73}{6.94}
+= 498.56 \;\text{}.
+\]
+
+\paragraph{Bond C (4.60\%, 14 yrs, 4.50\% YTM):}
+\[
+X_C \leq 2000 \cdot \frac{3.5 - 1.77}{10.49}
+= 2000 \cdot \frac{1.73}{10.49}
+= 329.68 \;\text{}.
+\]
+
+\paragraph{Summary:}
+\[
+X_A \approx 149.78 \;\text{}, \quad
+X_B \approx 498.56 \;\text{}, \quad
+X_C \approx 329.68 \;\text{}.
+\]
+
+All are feasible.
+
+\subsection*{2)}
+
+We recommend investing in \textbf{Bond B}.
+
+\begin{itemize}
+  \item It allows the largest deployment of cash.
+  \item Even though Bond A has higher YTM, the position size is much smaller.
+  \item Bond B provides a balance between return and risk, keeping the bank under the 3.5-year cap while maximizing invested funds.
+\end{itemize}
+
+\emph{Limitation:} This choice is based only on the duration gap rule, not on other considerations such as convexity, liquidity, or regulatory treatment.
+
+
+\subsection*{3)}
+
+If $X_B = 498.56$ is invested:
+\[
+\text{Cash} = 201.44, \quad \text{Bond B added: } 498.56 \;\text{}, \; D_B = 6.94, \; y=4.10\%.
+\]
+
+\paragraph{General formula:}
+\[
+\frac{\Delta P}{P} \approx -\frac{D_{\text{Mac}}}{1+y/2}\cdot \Delta y.
+\]
+
+\paragraph{Case $\Delta y = -1\%$:}
+\[
+\Delta MV(A) = 114.79, \quad \Delta MV(L) = 47.34,
+\]
+\[
+\Delta MV(E) = 114.79 - 47.34 = 67.45.
+\]
+
+\paragraph{Case $\Delta y = +1\%$:}
+\[
+\Delta MV(A) = -114.79, \quad \Delta MV(L) = -47.34,
+\]
+\[
+\Delta MV(E) = -114.79 - (-47.34) = -67.45.
+\]
+
+\paragraph{Case $\Delta y = +2\%$:}
+\[
+\Delta MV(A) = -229.58, \quad \Delta MV(L) = -94.68,
+\]
+\[
+\Delta MV(E) = -229.58 - (-94.68) = -134.90.
+\]
+
+\paragraph{Case $\Delta y = +3\%$:}
+\[
+\Delta MV(A) = -344.38, \quad \Delta MV(L) = -142.02,
+\]
+\[
+\Delta MV(E) = -344.38 - (-142.02) = -202.35.
+\]
+
+\paragraph{Results Table:}
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$\Delta y$ & $\Delta MV(A)$ & $\Delta MV(L)$ & $\Delta MV(E)$ \\
+\midrule
+-1\% & 114.79 & 47.34 & 67.45 \\
+0\%  & 0.00    & 0.00   & 0.00 \\
++1\% & -114.79 & -47.34 & -67.45 \\
++2\% & -229.58 & -94.68 & -134.90 \\
++3\% & -344.38 & -142.02 & -202.35 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Graphical Illustration:}
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm, height=8cm,
+    xlabel={$\Delta y$ (Interest Rate Change)},
+    ylabel={$\Delta MV$ (HKD)},
+    xtick={-1,0,1,2,3},
+    legend style={at={(0.5,-0.2)}, anchor=north,legend columns=3},
+    grid=major,
+    ymin=-250, ymax=150
+]
+
+% ΔMV(A)
+\addplot[thick, blue, mark=square*] coordinates {
+    (-1,114.79) (0,0.00) (1,-114.79) (2,-229.58) (3,-344.38)
+};
+\addlegendentry{$\Delta MV(A)$}
+
+% ΔMV(L)
+\addplot[thick, red, mark=triangle*] coordinates {
+    (-1,47.34) (0,0.00) (1,-47.34) (2,-94.68) (3,-142.02)
+};
+\addlegendentry{$\Delta MV(L)$}
+
+% ΔMV(E)
+\addplot[thick, green!70!black, mark=*] coordinates {
+    (-1,67.45) (0,0.00) (1,-67.45) (2,-134.90) (3,-202.35)
+};
+\addlegendentry{$\Delta MV(E)$}
+
+\end{axis}
+\end{tikzpicture}
+\caption{Scenario Analysis: Variations of Assets, Liabilities, and Equity with respect to $\Delta y$}
+
+
+\paragraph{Summary and Interpretation:}
+\begin{center}
+\begin{tabular}{rrrr}
+The results show that after investing the maximum in Bond B, the bank’s equity becomes more sensitive to changes in interest rates:
+\begin{itemize}
+  \item When rates fall by 1\%, equity increases by about 67.45B.
+  \item When rates rise by 1\%, equity decreases by about 67.45B.
+  \item At a 2\% rise, the loss grows to 134.9B, and at a 3\% rise, the equity impact is over 200B.
+\end{itemize}
+
+Compared to the original balance sheet (where the loss was 33.55B per +1\%), the equity sensitivity has approximately doubled.  
+This is because investing in a medium-term bond lengthens the duration of assets, raising the duration gap to the 3.5-year cap.  
+
+The policy achieves the goal of deploying idle cash profitably while respecting the limit, but it exposes equity to greater volatility.  
+A rate rise of approximately $+1.48\%$ would cause a 100B reduction in equity, illustrating the trade-off between profitability and risk.
+\end{tabular}
+\end{center}
+
+\end{figure}
+\end{document}
